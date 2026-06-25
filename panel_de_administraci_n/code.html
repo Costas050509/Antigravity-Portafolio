@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard - Proyectos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#2f2ebe",
+                      "outline": "#869397",
+                      "on-surface": "#dae2fd",
+                      "inverse-surface": "#dae2fd",
+                      "on-secondary-container": "#00311f",
+                      "on-primary": "#003640",
+                      "background": "#0b1326",
+                      "on-secondary-fixed": "#002113",
+                      "on-tertiary-container": "#211cb4",
+                      "surface-container-high": "#222a3d",
+                      "on-tertiary": "#1000a9",
+                      "error-container": "#93000a",
+                      "tertiary-fixed-dim": "#c0c1ff",
+                      "surface-dim": "#0b1326",
+                      "primary": "#4cd7f6",
+                      "tertiary-fixed": "#e1e0ff",
+                      "on-primary-container": "#00424f",
+                      "primary-fixed-dim": "#4cd7f6",
+                      "outline-variant": "#3d494c",
+                      "inverse-on-surface": "#283044",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-surface-variant": "#bcc9cd",
+                      "on-tertiary-fixed": "#07006c",
+                      "inverse-primary": "#00687a",
+                      "tertiary-container": "#9a9dff",
+                      "secondary-container": "#00a572",
+                      "surface-variant": "#2d3449",
+                      "error": "#ffb4ab",
+                      "secondary": "#4edea3",
+                      "secondary-fixed-dim": "#4edea3",
+                      "secondary-fixed": "#6ffbbe",
+                      "primary-container": "#06b6d4",
+                      "on-error-container": "#ffdad6",
+                      "tertiary": "#c0c1ff",
+                      "surface-container": "#171f33",
+                      "surface": "#0b1326",
+                      "surface-bright": "#31394d",
+                      "on-primary-fixed": "#001f26",
+                      "on-background": "#dae2fd",
+                      "on-error": "#690005",
+                      "on-primary-fixed-variant": "#004e5c",
+                      "on-secondary": "#003824",
+                      "surface-tint": "#4cd7f6",
+                      "surface-container-highest": "#2d3449",
+                      "primary-fixed": "#acedff",
+                      "surface-container-low": "#131b2e",
+                      "surface-container-lowest": "#060e20"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "lg": "2.5rem",
+                      "2xl": "8rem",
+                      "margin-desktop": "64px",
+                      "xl": "4rem",
+                      "gutter": "24px",
+                      "md": "1.5rem",
+                      "sm": "1rem",
+                      "base": "4px",
+                      "margin-mobile": "16px",
+                      "xs": "0.5rem"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-lg": ["Geist"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1326; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3d494c; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #869397; 
+        }
+        
+        .glow-effect:hover {
+            box-shadow: 0 0 20px rgba(76, 215, 246, 0.15);
+            border-color: #4cd7f6;
+        }
+
+        .input-glow:focus {
+            border-color: #4cd7f6;
+            box-shadow: 0 0 0 2px rgba(76, 215, 246, 0.2);
+            outline: none;
+        }
+    </style>
+    <script>
+        // Check session simulation
+        if (localStorage.getItem('adminSessionActive') !== 'true') {
+            window.location.href = '../acceso_privado/code.html';
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex overflow-hidden">
+<!-- Admin Sidebar -->
+<aside class="w-[280px] bg-surface-container-lowest border-r border-outline-variant flex-shrink-0 flex flex-col h-screen fixed md:relative z-20 transition-transform duration-300 -translate-x-full md:translate-x-0" id="sidebar">
+<div class="h-16 flex items-center px-6 border-b border-outline-variant/30">
+<span class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Admin<span class="text-on-surface-variant text-body-md font-normal ml-2">v2.0</span></span>
+</div>
+<nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg group relative bg-surface-variant/30" href="#">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r"></div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">folder_managed</span>
+<span class="font-label-md text-label-md text-primary font-bold">Proyectos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">history_edu</span>
+<span class="font-label-md text-label-md">Experiencia</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">settings</span>
+<span class="font-label-md text-label-md">Configuración</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant/30">
+<button id="btn-logout" class="flex items-center gap-3 px-3 py-2 w-full text-on-surface-variant hover:text-error transition-colors rounded-lg group">
+<span class="material-symbols-outlined text-outline group-hover:text-error transition-colors">logout</span>
+<span class="font-label-md text-label-md">Cerrar Sesión</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden bg-background relative w-full md:w-[calc(100%-280px)]">
+<!-- Top Bar (Mobile Toggle & Breadcrumbs) -->
+<header class="h-16 flex items-center justify-between px-6 border-b border-outline-variant/20 bg-surface-container/50 backdrop-blur-sm z-10 sticky top-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:text-primary" id="mobile-menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center text-sm font-label-sm text-on-surface-variant gap-2">
+<span>Admin</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary">Proyectos</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- View Portfolio Link -->
+<a href="../pablo_costas_portafolio_profesional/code.html" class="flex items-center gap-2 border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary transition-all px-3 py-1.5 rounded text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-sm">visibility</span>
+Ver Portafolio
+</a>
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant text-on-surface">
+<span class="material-symbols-outlined text-sm">person</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto p-6 md:p-8">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">Gestión de Proyectos</h1>
+<p class="text-on-surface-variant font-body-md mt-1">Administra tu portafolio, añade nuevos proyectos o actualiza los existentes.</p>
+</div>
+<button class="bg-primary hover:bg-primary-fixed text-on-primary-fixed px-6 py-2.5 rounded flex items-center justify-center gap-2 font-label-md text-label-md font-bold transition-colors w-full md:w-auto" id="btn-crear-proyecto">
+<span class="material-symbols-outlined text-sm">add</span>
+                    Crear Nuevo Proyecto
+                </button>
+</div>
+<!-- Projects Table/List -->
+<div class="bg-surface-container rounded-lg border border-outline-variant/50 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant/30">
+<th class="p-4 font-label-md text-label-md text-on-surface-variant">Proyecto</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant">Estado</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant">Tecnologías</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20" id="projects-tbody">
+<!-- Dynamically populated by JS -->
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant/30 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span id="project-count">Mostrando 0 proyectos</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-variant transition-colors opacity-50 cursor-not-allowed">Anterior</button>
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-variant transition-colors opacity-50 cursor-not-allowed">Siguiente</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Form (Hidden by default) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" id="modal-crear">
+<div class="bg-surface-container border border-outline-variant rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden transform scale-95 transition-transform duration-300" id="modal-content">
+<div class="flex items-center justify-between p-6 border-b border-outline-variant/30">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface" id="modal-title">Nuevo Proyecto</h2>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors" id="btn-cerrar-modal">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="p-6 space-y-6" id="form-proyecto">
+<input type="hidden" id="project-id" />
+<!-- Nombre -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Nombre del Proyecto</label>
+<input id="project-name" class="w-full bg-background border border-outline-variant rounded p-3 text-on-surface font-body-md input-glow placeholder-on-surface-variant/50" placeholder="Ej: Plataforma E-commerce" required="" type="text"/>
+</div>
+<!-- Descripción -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Descripción</label>
+<textarea id="project-description" class="w-full bg-background border border-outline-variant rounded p-3 text-on-surface font-body-md input-glow placeholder-on-surface-variant/50 resize-none" placeholder="Describe brevemente el impacto y la arquitectura..." required="" rows="4"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Tecnologías -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Tecnologías (separadas por coma)</label>
+<input id="project-tech" class="w-full bg-background border border-outline-variant rounded p-3 text-on-surface font-body-md input-glow placeholder-on-surface-variant/50" placeholder="React, Node.js, AWS" type="text"/>
+</div>
+<!-- Link -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Enlace al Repositorio o Demo</label>
+<input id="project-link" class="w-full bg-background border border-outline-variant rounded p-3 text-on-surface font-body-md input-glow placeholder-on-surface-variant/50" placeholder="https://github.com/..." type="url"/>
+</div>
+<!-- Estado -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Estado</label>
+<select id="project-status" class="w-full bg-background border border-outline-variant rounded p-3 text-on-surface font-body-md input-glow">
+<option value="public">Público</option>
+<option value="draft">Borrador</option>
+</select>
+</div>
+</div>
+<!-- Imagen (Placeholder Upload) -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Imagen de Portada</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors group">
+<span class="material-symbols-outlined text-outline text-[32px] mb-2 group-hover:text-primary transition-colors">cloud_upload</span>
+<p class="font-label-md text-label-md text-on-surface mb-1">Arrastra una imagen o haz clic para subir</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">PNG, JPG, WEBP hasta 2MB (Simulado)</p>
+</div>
+</div>
+<div class="pt-4 flex justify-end gap-3 border-t border-outline-variant/30">
+<button class="px-5 py-2.5 rounded border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors font-label-md text-label-md" id="btn-cancelar" type="button">Cancelar</button>
+<button class="px-5 py-2.5 rounded bg-primary hover:bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-bold transition-colors flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-sm">save</span>
+                        Guardar Proyecto
+                    </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Notification Toast -->
+<div class="fixed bottom-6 right-6 flex items-center gap-3 bg-surface-container-high border border-outline-variant shadow-lg rounded-lg p-4 transform translate-y-20 opacity-0 transition-all duration-300 z-50" id="toast">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface" id="toast-message">Operación exitosa</span>
+</div>
+<script>
+        // Default Projects Initializer
+        const defaultProjects = [
+            {
+                id: "1",
+                name: "Sistema de Pagos Cloud",
+                description: "Una pasarela de pagos escalable y segura construida sobre microservicios, optimizada para transacciones de alta velocidad y baja latencia.",
+                tech: "React, Node.js",
+                link: "https://github.com/pablocostas/cloud-payments",
+                status: "public",
+                updated: "Hace 2 días"
+            },
+            {
+                id: "2",
+                name: "API Gateway Microservicios",
+                description: "Puerta de enlace API de alto rendimiento diseñada para enrutar, autenticar y monitorear el tráfico de microservicios.",
+                tech: "Go, Docker",
+                link: "https://github.com/pablocostas/api-gateway",
+                status: "draft",
+                updated: "Hace 1 semana"
+            }
+        ];
+
+        // LocalStorage Helpers
+        function getProjects() {
+            const stored = localStorage.getItem('pablo_projects');
+            if (!stored) {
+                localStorage.setItem('pablo_projects', JSON.stringify(defaultProjects));
+                return defaultProjects;
+            }
+            try {
+                return JSON.parse(stored);
+            } catch (e) {
+                return defaultProjects;
+            }
+        }
+
+        function saveProjects(projects) {
+            localStorage.setItem('pablo_projects', JSON.stringify(projects));
+        }
+
+        // DOM elements
+        const modal = document.getElementById('modal-crear');
+        const modalContent = document.getElementById('modal-content');
+        const btnCrear = document.getElementById('btn-crear-proyecto');
+        const btnCerrar = document.getElementById('btn-cerrar-modal');
+        const btnCancelar = document.getElementById('btn-cancelar');
+        const form = document.getElementById('form-proyecto');
+        const toast = document.getElementById('toast');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const tbody = document.getElementById('projects-tbody');
+        const btnLogout = document.getElementById('btn-logout');
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+            if (isClosed) {
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        // Modal Functions
+        function openModal() {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            form.reset();
+            document.getElementById('project-id').value = '';
+        }
+
+        function showToast(message) {
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Render projects table
+        function renderTable() {
+            const projects = getProjects();
+            tbody.innerHTML = '';
+            
+            // Update counter
+            document.getElementById('project-count').textContent = `Mostrando ${projects.length} de ${projects.length} proyectos`;
+            
+            if (projects.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="p-8 text-center text-on-surface-variant font-label-md">
+                            No hay proyectos cargados.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            projects.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-surface-variant/20 transition-colors group';
+                tr.dataset.id = p.id;
+                
+                const isPublic = p.status === 'public';
+                const statusBadge = isPublic 
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container/20 text-secondary font-label-sm text-label-sm border border-secondary-container/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                          Público
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-variant/50 text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/30">
+                          <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                          Borrador
+                       </span>`;
+                       
+                const techChips = p.tech.split(',')
+                    .map(t => t.trim())
+                    .filter(t => t.length > 0)
+                    .map(t => `<span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/30">${t}</span>`)
+                    .join(' ');
+
+                tr.innerHTML = `
+                    <td class="p-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded bg-surface-variant flex items-center justify-center border border-outline-variant/50 overflow-hidden text-primary">
+                                <span class="material-symbols-outlined">folder</span>
+                            </div>
+                            <div>
+                                <div class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">${p.name}</div>
+                                <div class="font-label-sm text-label-sm text-on-surface-variant">${p.updated || 'Hace un momento'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        ${statusBadge}
+                    </td>
+                    <td class="p-4">
+                        <div class="flex flex-wrap gap-2 animate-fade-in">
+                            ${techChips || '<span class="text-on-surface-variant font-label-sm text-label-sm italic">Ninguna</span>'}
+                        </div>
+                    </td>
+                    <td class="p-4 text-right">
+                        <div class="flex justify-end gap-2">
+                            <button class="p-2 text-on-surface-variant hover:text-primary rounded hover:bg-surface-variant transition-colors btn-editar" title="Editar" data-id="${p.id}">
+                                <span class="material-symbols-outlined text-sm">edit</span>
+                            </button>
+                            <button class="p-2 text-on-surface-variant hover:text-error rounded hover:bg-surface-variant transition-colors btn-eliminar" title="Eliminar" data-id="${p.id}">
+                                <span class="material-symbols-outlined text-sm">delete</span>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Wire up actions
+            tbody.querySelectorAll('.btn-editar').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    openEditModal(id);
+                });
+            });
+
+            tbody.querySelectorAll('.btn-eliminar').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    eliminarProyecto(id);
+                });
+            });
+        }
+
+        // Open Modal in Edit Mode
+        function openEditModal(id) {
+            const projects = getProjects();
+            const p = projects.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('modal-title').textContent = 'Editar Proyecto';
+            document.getElementById('project-id').value = p.id;
+            document.getElementById('project-name').value = p.name;
+            document.getElementById('project-description').value = p.description;
+            document.getElementById('project-tech').value = p.tech;
+            document.getElementById('project-link').value = p.link || '';
+            document.getElementById('project-status').value = p.status || 'public';
+
+            openModal();
+        }
+
+        // Delete Project
+        function eliminarProyecto(id) {
+            if (confirm('¿Está seguro de que desea eliminar este proyecto del portafolio?')) {
+                let projects = getProjects();
+                const tr = tbody.querySelector(`tr[data-id="${id}"]`);
+                
+                if (tr) {
+                    tr.style.opacity = '0';
+                    tr.style.transform = 'translateY(10px)';
+                    tr.style.transition = 'all 0.3s ease';
+                    
+                    setTimeout(() => {
+                        projects = projects.filter(p => p.id !== id);
+                        saveProjects(projects);
+                        renderTable();
+                        showToast('Proyecto eliminado');
+                    }, 300);
+                }
+            }
+        }
+
+        // Event Listeners
+        btnCrear.addEventListener('click', () => {
+            document.getElementById('modal-title').textContent = 'Nuevo Proyecto';
+            document.getElementById('project-id').value = '';
+            form.reset();
+            openModal();
+        });
+        
+        btnCerrar.addEventListener('click', closeModal);
+        btnCancelar.addEventListener('click', closeModal);
+        
+        // Close modal on click outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Form Submit
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const id = document.getElementById('project-id').value;
+            const name = document.getElementById('project-name').value.trim();
+            const description = document.getElementById('project-description').value.trim();
+            const tech = document.getElementById('project-tech').value.trim();
+            const link = document.getElementById('project-link').value.trim();
+            const status = document.getElementById('project-status').value;
+            
+            let projects = getProjects();
+            
+            if (id) {
+                // Edit
+                projects = projects.map(p => {
+                    if (p.id === id) {
+                        return {
+                            ...p,
+                            name,
+                            description,
+                            tech,
+                            link,
+                            status,
+                            updated: 'Actualizado hace un momento'
+                        };
+                    }
+                    return p;
+                });
+                showToast('Proyecto actualizado exitosamente');
+            } else {
+                // Create
+                const newProj = {
+                    id: Date.now().toString(),
+                    name,
+                    description,
+                    tech,
+                    link,
+                    status,
+                    updated: 'Creado hace un momento'
+                };
+                projects.push(newProj);
+                showToast('Proyecto creado exitosamente');
+            }
+            
+            saveProjects(projects);
+            closeModal();
+            renderTable();
+        });
+
+        // Logout
+        btnLogout.addEventListener('click', () => {
+            localStorage.removeItem('adminSessionActive');
+            window.location.href = '../acceso_privado/code.html';
+        });
+
+        // Initialize table
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable();
+        });
+    </script>
+</body></html>

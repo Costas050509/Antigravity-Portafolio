@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Acceso Seguro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "outline": "#869397",
+                        "on-surface": "#dae2fd",
+                        "inverse-surface": "#dae2fd",
+                        "on-secondary-container": "#00311f",
+                        "on-primary": "#003640",
+                        "background": "#0b1326",
+                        "on-secondary-fixed": "#002113",
+                        "on-tertiary-container": "#211cb4",
+                        "surface-container-high": "#222a3d",
+                        "on-tertiary": "#1000a9",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-dim": "#0b1326",
+                        "primary": "#4cd7f6",
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-primary-container": "#00424f",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "outline-variant": "#3d494c",
+                        "inverse-on-surface": "#283044",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-surface-variant": "#bcc9cd",
+                        "on-tertiary-fixed": "#07006c",
+                        "inverse-primary": "#00687a",
+                        "tertiary-container": "#9a9dff",
+                        "secondary-container": "#00a572",
+                        "surface-variant": "#2d3449",
+                        "error": "#ffb4ab",
+                        "secondary": "#4edea3",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-container": "#06b6d4",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#c0c1ff",
+                        "surface-container": "#171f33",
+                        "surface": "#0b1326",
+                        "surface-bright": "#31394d",
+                        "on-primary-fixed": "#001f26",
+                        "on-background": "#dae2fd",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "on-secondary": "#003824",
+                        "surface-tint": "#4cd7f6",
+                        "surface-container-highest": "#2d3449",
+                        "primary-fixed": "#acedff",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-lowest": "#060e20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "2.5rem",
+                        "2xl": "8rem",
+                        "margin-desktop": "64px",
+                        "xl": "4rem",
+                        "gutter": "24px",
+                        "md": "1.5rem",
+                        "sm": "1rem",
+                        "base": "4px",
+                        "margin-mobile": "16px",
+                        "xs": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center font-body-md">
+<div class="w-full max-w-md px-margin-mobile md:px-0 relative z-10">
+<!-- Return to Portfolio Link -->
+<div class="mb-6 flex justify-start">
+    <a href="../pablo_costas_portafolio_profesional/code.html" class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm">
+        <span class="material-symbols-outlined text-sm">arrow_back</span>
+        Volver al Portafolio
+    </a>
+</div>
+
+<!-- Step 1: Security Check -->
+<div class="bg-surface-container border border-outline-variant/30 rounded-xl p-8 shadow-sm transition-all duration-300 relative overflow-hidden group" id="step-1">
+<div class="text-center mb-6">
+<span class="material-symbols-outlined text-primary text-4xl mb-2" style="font-variation-settings: 'FILL' 0;">shield_lock</span>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Paso de Seguridad</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Ingrese la palabra secreta para continuar.</p>
+</div>
+<form class="space-y-4" id="security-form">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="secret-word">Palabra Secreta</label>
+<input autocomplete="off" class="w-full bg-surface border border-outline-variant/50 rounded-DEFAULT px-4 py-2 text-on-surface font-label-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" id="secret-word" placeholder="••••••" type="password"/>
+</div>
+<div class="hidden text-error font-label-sm text-label-sm flex items-center gap-2" id="error-message">
+<span class="material-symbols-outlined text-sm">error</span>
+                    Palabra incorrecta. (Prueba con PEPINO)
+                </div>
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-3 rounded-DEFAULT hover:bg-primary transition-colors flex items-center justify-center gap-2 group-hover:glow-effect" type="submit">
+<span>Verificar</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Step 2: Supabase Login -->
+<div class="hidden bg-surface-container border border-outline-variant/30 rounded-xl p-8 shadow-sm transition-all duration-500 opacity-0 transform translate-y-4 relative overflow-hidden" id="step-2">
+<div class="text-center mb-6">
+<span class="material-symbols-outlined text-secondary text-4xl mb-2" style="font-variation-settings: 'FILL' 0;">login</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Acceso Administrativo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Autenticación requerida para acceder al panel.</p>
+</div>
+<form class="space-y-4" id="login-form">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="email">Correo Electrónico</label>
+<input class="w-full bg-surface border border-outline-variant/50 rounded-DEFAULT px-4 py-2 text-on-surface font-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors" id="email" placeholder="admin@pablocostas.com" required="" type="email"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="password">Contraseña</label>
+<input class="w-full bg-surface border border-outline-variant/50 rounded-DEFAULT px-4 py-2 text-on-surface font-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors" id="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<div class="hidden text-error font-label-sm text-label-sm flex items-center gap-2" id="login-error-message">
+<span class="material-symbols-outlined text-sm">error</span>
+                    Credenciales incorrectas.
+                </div>
+<div class="flex items-center justify-between pt-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="form-checkbox bg-surface border-outline-variant rounded-sm text-secondary focus:ring-secondary focus:ring-offset-background" type="checkbox"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Recordarme</span>
+</label>
+<a class="font-label-sm text-label-sm text-secondary hover:text-primary transition-colors" href="#">¿Olvidó su contraseña?</a>
+</div>
+<button class="w-full bg-surface border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary font-label-md text-label-md py-3 rounded-DEFAULT transition-all duration-300 mt-4 flex items-center justify-center gap-2" type="submit">
+<span>Iniciar Sesión</span>
+<span class="material-symbols-outlined text-sm">lock_open</span>
+</button>
+</form>
+</div>
+</div>
+<!-- Background Decor -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-[100px]"></div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const step1 = document.getElementById('step-1');
+            const step2 = document.getElementById('step-2');
+            const securityForm = document.getElementById('security-form');
+            const secretInput = document.getElementById('secret-word');
+            const errorMsg = document.getElementById('error-message');
+            
+            const loginForm = document.getElementById('login-form');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const loginErrorMsg = document.getElementById('login-error-message');
+
+            securityForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                if (secretInput.value.toUpperCase() === 'PEPINO') {
+                    // Success
+                    errorMsg.classList.add('hidden');
+                    
+                    // Transition
+                    step1.style.opacity = '0';
+                    step1.style.transform = 'translateY(-1rem)';
+                    
+                    setTimeout(() => {
+                        step1.classList.add('hidden');
+                        step2.classList.remove('hidden');
+                        
+                        // Force reflow
+                        void step2.offsetWidth;
+                        
+                        step2.style.opacity = '1';
+                        step2.style.transform = 'translateY(0)';
+                    }, 300);
+                } else {
+                    // Error
+                    errorMsg.classList.remove('hidden');
+                    secretInput.value = '';
+                    secretInput.focus();
+                    
+                    // Shake effect
+                    step1.classList.add('animate-shake');
+                    setTimeout(() => step1.classList.remove('animate-shake'), 400);
+                }
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+
+                // Validate with simulation credentials
+                if (email === 'admin@pablocostas.com' && password === 'admin123') {
+                    loginErrorMsg.classList.add('hidden');
+                    
+                    // Set simulation session
+                    localStorage.setItem('adminSessionActive', 'true');
+                    
+                    // Redirect to dashboard
+                    window.location.href = '../panel_de_administraci_n/code.html';
+                } else {
+                    // Show login error
+                    loginErrorMsg.classList.remove('hidden');
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                    
+                    // Shake effect
+                    step2.classList.add('animate-shake');
+                    setTimeout(() => step2.classList.remove('animate-shake'), 400);
+                }
+            });
+        });
+    </script>
+</body></html>

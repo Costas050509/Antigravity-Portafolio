@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Pablo Costas | Cloud Architect & Full Stack Engineer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "outline": "#869397",
+                        "on-surface": "#dae2fd",
+                        "inverse-surface": "#dae2fd",
+                        "on-secondary-container": "#00311f",
+                        "on-primary": "#003640",
+                        "background": "#0b1326",
+                        "on-secondary-fixed": "#002113",
+                        "on-tertiary-container": "#211cb4",
+                        "surface-container-high": "#222a3d",
+                        "on-tertiary": "#1000a9",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-dim": "#0b1326",
+                        "primary": "#4cd7f6",
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-primary-container": "#00424f",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "outline-variant": "#3d494c",
+                        "inverse-on-surface": "#283044",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-surface-variant": "#bcc9cd",
+                        "on-tertiary-fixed": "#07006c",
+                        "inverse-primary": "#00687a",
+                        "tertiary-container": "#9a9dff",
+                        "secondary-container": "#00a572",
+                        "surface-variant": "#2d3449",
+                        "error": "#ffb4ab",
+                        "secondary": "#4edea3",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-container": "#06b6d4",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#c0c1ff",
+                        "surface-container": "#171f33",
+                        "surface": "#0b1326",
+                        "surface-bright": "#31394d",
+                        "on-primary-fixed": "#001f26",
+                        "on-background": "#dae2fd",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "on-secondary": "#003824",
+                        "surface-tint": "#4cd7f6",
+                        "surface-container-highest": "#2d3449",
+                        "primary-fixed": "#acedff",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-lowest": "#060e20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "sm": "0.125rem",
+                        "md": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "2.5rem",
+                        "2xl": "8rem",
+                        "margin-desktop": "64px",
+                        "xl": "4rem",
+                        "gutter": "24px",
+                        "md": "1.5rem",
+                        "sm": "1rem",
+                        "base": "4px",
+                        "margin-mobile": "16px",
+                        "xs": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1326; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3d494c; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #869397; 
+        }
+
+        .glow-effect {
+            transition: all 0.3s ease;
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.2);
+            border-color: #4cd7f6;
+        }
+
+        .input-glow:focus {
+            border-color: #4cd7f6;
+            box-shadow: 0 0 0 2px rgba(76, 215, 246, 0.2);
+            outline: none;
+        }
+
+        /* Particle light dots background */
+        .tech-grid-bg {
+            background-image: 
+                radial-gradient(rgba(76, 215, 246, 0.05) 1px, transparent 1px), 
+                radial-gradient(rgba(78, 222, 163, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        @keyframes cursor-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .terminal-cursor {
+            animation: cursor-blink 1s infinite;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen relative tech-grid-bg">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-background/70 backdrop-blur-md border-b border-outline-variant/20 h-16 flex items-center">
+        <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+            <a href="#" class="font-label-md text-label-md text-primary font-bold tracking-wider flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-secondary">terminal</span>
+                PABLO_COSTAS.dev
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#inicio" class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm uppercase">Inicio</a>
+                <a href="#proyectos" class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm uppercase">Proyectos</a>
+                <a href="#habilidades" class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm uppercase">Habilidades</a>
+                <a href="#experiencia" class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm uppercase">Experiencia</a>
+                <a href="#contacto" class="text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm uppercase">Contacto</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="../acceso_privado/code.html" class="flex items-center gap-2 px-4 py-2 border border-outline-variant/50 rounded-md hover:border-primary hover:text-primary transition-all text-label-sm font-label-sm" title="Acceso Privado">
+                    <span class="material-symbols-outlined text-[16px]">lock</span>
+                    Acceso Admin
+                </a>
+                
+                <button class="md:hidden text-on-surface hover:text-primary" id="mobile-nav-btn">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div id="mobile-nav-menu" class="fixed inset-0 z-40 bg-background/95 flex flex-col justify-center items-center gap-6 md:hidden transition-transform duration-300 translate-x-full">
+        <a href="#inicio" class="text-on-surface text-xl hover:text-primary uppercase tracking-wide">Inicio</a>
+        <a href="#proyectos" class="text-on-surface text-xl hover:text-primary uppercase tracking-wide">Proyectos</a>
+        <a href="#habilidades" class="text-on-surface text-xl hover:text-primary uppercase tracking-wide">Habilidades</a>
+        <a href="#experiencia" class="text-on-surface text-xl hover:text-primary uppercase tracking-wide">Experiencia</a>
+        <a href="#contacto" class="text-on-surface text-xl hover:text-primary uppercase tracking-wide">Contacto</a>
+        <button class="absolute top-6 right-6 text-on-surface-variant hover:text-primary" id="mobile-nav-close">
+            <span class="material-symbols-outlined text-[32px]">close</span>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="min-h-screen flex items-center pt-20 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+            
+            <!-- Hero Info -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-primary/10 border border-primary/20 text-primary font-label-sm text-label-sm uppercase">
+                    <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                    Disponible para Proyectos
+                </div>
+                
+                <h1 class="font-display-lg text-[44px] md:text-display-lg text-on-surface leading-none font-bold tracking-tight">
+                    Diseñando el futuro de la <span class="text-primary">Nube</span>
+                </h1>
+                
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    Soy Pablo Costas, Arquitecto Cloud & Ingeniero Full Stack. Me especializo en diseñar e implementar microservicios escalables, pipelines CI/CD optimizados e infraestructura segura en la nube.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <a href="#proyectos" class="bg-primary hover:bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-bold px-8 py-3.5 rounded-md flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-primary/25 shadow-transparent">
+                        Explorar Proyectos
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                    <a href="#contacto" class="border border-outline-variant hover:border-primary text-on-surface hover:text-primary font-label-md text-label-md px-8 py-3.5 rounded-md flex items-center justify-center transition-all">
+                        Contáctame
+                    </a>
+                </div>
+            </div>
+
+            <!-- Terminal Widget (Right) -->
+            <div class="lg:col-span-5 hidden lg:block">
+                <div class="bg-surface-container border border-outline-variant/30 rounded-lg overflow-hidden shadow-2xl">
+                    <div class="bg-surface-container-high px-4 py-3 border-b border-outline-variant/20 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+                            <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                        </div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">pablocostas@cloud-ops:~</span>
+                        <div></div>
+                    </div>
+                    <div class="p-6 font-label-md text-label-md text-on-surface space-y-3 leading-relaxed bg-[#060e20]">
+                        <p class="text-on-surface-variant">$ <span class="text-primary">neofetch</span></p>
+                        <div class="flex gap-4">
+                            <div class="text-secondary font-bold">
+                                <div>/\</div>
+                                <div>/  \</div>
+                                <div>/\  /\</div>
+                                <div>/  \/  \</div>
+                            </div>
+                            <div class="text-on-surface-variant">
+                                <div><span class="text-primary font-bold">pablo_costas</span>@<span class="text-secondary font-bold">portfolio</span></div>
+                                <div>--------------------</div>
+                                <div><span class="text-primary">OS</span>: Linux x86_64</div>
+                                <div><span class="text-primary">Stack</span>: React, Go, Node, Docker, AWS</div>
+                                <div><span class="text-primary">Enfoque</span>: Alta Disponibilidad / Seguridad</div>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant">$ <span class="text-primary">ping -c 3 metrics.cloud</span></p>
+                        <div class="text-on-surface-variant">
+                            <div>PING metrics.cloud (10.240.0.1) 56(84) bytes of data.</div>
+                            <div>64 bytes from 10.240.0.1: icmp_seq=1 ttl=64 time=1.45 ms</div>
+                            <div>64 bytes from 10.240.0.1: icmp_seq=2 ttl=64 time=1.12 ms</div>
+                            <div>--- metrics.cloud ping statistics ---</div>
+                            <div>rtt min/avg/max = 1.120/1.285/1.450 ms</div>
+                        </div>
+                        <p class="text-on-surface-variant">$ <span class="text-secondary">deployment_status</span><span class="terminal-cursor text-primary">_</span></p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-surface-container-lowest/50 border-y border-outline-variant/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center md:text-left space-y-1">
+                <div class="font-display-lg text-primary text-4xl md:text-5xl font-bold">5+</div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Años de Experiencia</div>
+            </div>
+            <div class="text-center md:text-left space-y-1">
+                <div class="font-display-lg text-secondary text-4xl md:text-5xl font-bold">20+</div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Proyectos Entregados</div>
+            </div>
+            <div class="text-center md:text-left space-y-1">
+                <div class="font-display-lg text-tertiary text-4xl md:text-5xl font-bold">99.9%</div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">SLA en Producción</div>
+            </div>
+            <div class="text-center md:text-left space-y-1">
+                <div class="font-display-lg text-primary-fixed text-4xl md:text-5xl font-bold">15+</div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Certificaciones</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="proyectos" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+                <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest block mb-2">// Proyectos Recientes</span>
+                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">Casos de Éxito & Software</h2>
+            </div>
+            <p class="text-on-surface-variant max-w-md font-body-md">
+                Soluciones técnicas construidas con alta calidad de código y diseño arquitectónico orientado al rendimiento.
+            </p>
+        </div>
+
+        <!-- Dynamic Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-projects-grid">
+            <!-- Populated via Javascript from LocalStorage -->
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="habilidades" class="py-24 bg-surface-container/30 border-y border-outline-variant/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block mb-2">// Stack Técnico</span>
+                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">Habilidades Técnicas</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                
+                <!-- Front-End & Interfaces -->
+                <div class="bg-surface-container border border-outline-variant/20 rounded-lg p-8 space-y-6 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-3xl">desktop_windows</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface">Front-End & UI</h3>
+                    </div>
+                    <div class="space-y-4 pt-4" id="skill-group-frontend">
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-sm text-label-sm">
+                                <span>React & Next.js</span>
+                                <span class="skill-pct text-primary" data-target="90">0%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full w-0 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-sm text-label-sm">
+                                <span>Tailwind CSS</span>
+                                <span class="skill-pct text-primary" data-target="95">0%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full w-0 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-sm text-label-sm">
+                                <span>TypeScript</span>
+                                <span class="skill-pct text-primary" data-target="85">0%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full w-0 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Back-End & APIs -->
+                <div class="bg-surface-container border border-outline-variant/20 rounded-lg p-8 space-y-6 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary text-3xl">api</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface">Back-End & APIs</h3>
+                    </div>
+                    <div class="space-y-4 pt-4" id="skill-group-backend">
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-sm text-label-sm">
+                                <span>Node.js / Express</span>
+                                <span class="skill-pct text-secondary" data-target="88">0%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full w-0 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-sm text-label-sm">
+                                <span>Go (Golang)</span>
+                                <span class="skill-pct text-secondary" data-target="80">0%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full w-0 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-sm text-label-sm">
+                                <span>SQL & NoSQL</span>
+                                <span class="skill-pct text-secondary" data-target="85">0%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full w-0 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DevOps & Cloud -->
+                <div class="bg-surface-container border border-outline-variant/20 rounded-lg p-8 space-y-6 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-tertiary text-3xl">cloud_queue</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface">Cloud & DevOps</h3>
+                    </div>
+                    <div class="space-y-4 pt-4" id="skill-group-devops">
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-sm text-label-sm">
+                                <span>AWS & Google Cloud</span>
+                                <span class="skill-pct text-tertiary" data-target="92">0%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full w-0 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-sm text-label-sm">
+                                <span>Docker & Kubernetes</span>
+                                <span class="skill-pct text-tertiary" data-target="85">0%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full w-0 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between font-label-sm text-label-sm">
+                                <span>CI/CD (Actions/Gitlab)</span>
+                                <span class="skill-pct text-tertiary" data-target="90">0%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full w-0 transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section (Timeline) -->
+    <section id="experiencia" class="py-24 max-w-5xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest block mb-2">// Trayectoria</span>
+            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">Experiencia Profesional</h2>
+        </div>
+
+        <div class="relative border-l-2 border-outline-variant/30 ml-4 md:ml-8 pl-8 md:pl-12 space-y-16">
+            
+            <!-- Item 1 -->
+            <div class="relative group">
+                <!-- Dot -->
+                <div class="absolute -left-[41px] md:-left-[57px] top-1.5 w-6 h-6 rounded-full bg-[#0b1326] border-2 border-primary flex items-center justify-center transition-all group-hover:scale-110">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                </div>
+                
+                <span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider block mb-1">2024 - Presente</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Senior Cloud Architect</h3>
+                <h4 class="font-label-md text-label-md text-on-surface-variant mb-4">TechCorp Solutions</h4>
+                <p class="text-on-surface-variant font-body-md max-w-3xl">
+                    Lidero el diseño e implementación de la arquitectura global multi-cloud, optimizando la tolerancia a fallos y migrando sistemas legados hacia microservicios en Kubernetes. Reduje costos de infraestructura en un 32%.
+                </p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="relative group">
+                <!-- Dot -->
+                <div class="absolute -left-[41px] md:-left-[57px] top-1.5 w-6 h-6 rounded-full bg-[#0b1326] border-2 border-secondary flex items-center justify-center transition-all group-hover:scale-110">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                </div>
+                
+                <span class="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-wider block mb-1">2022 - 2024</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-secondary transition-colors">Full Stack Developer</h3>
+                <h4 class="font-label-md text-label-md text-on-surface-variant mb-4">SoftDev Studio</h4>
+                <p class="text-on-surface-variant font-body-md max-w-3xl">
+                    Desarrollé aplicaciones escalables backend con Node.js y frontends interactivos con React. Diseñé microservicios altamente disponibles y modelé bases de datos relacionales y no relacionales complejas.
+                </p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="relative group">
+                <!-- Dot -->
+                <div class="absolute -left-[41px] md:-left-[57px] top-1.5 w-6 h-6 rounded-full bg-[#0b1326] border-2 border-tertiary flex items-center justify-center transition-all group-hover:scale-110">
+                    <span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+                </div>
+                
+                <span class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-wider block mb-1">2020 - 2022</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-tertiary transition-colors">DevOps Engineer</h3>
+                <h4 class="font-label-md text-label-md text-on-surface-variant mb-4">CloudOps & Co.</h4>
+                <p class="text-on-surface-variant font-body-md max-w-3xl">
+                    Implementé y mantuve pipelines automatizados de CI/CD, automatizando aprovisionamiento de infraestructura mediante Terraform. Monitoreo y optimización de logs y rendimiento en producción.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contacto" class="py-24 max-w-xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest block mb-2">// Hablemos</span>
+            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">Contacto Profesional</h2>
+            <p class="text-on-surface-variant mt-2">¿Tienes una oferta o quieres discutir un proyecto? Envíame un mensaje.</p>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant/30 rounded-xl p-8 shadow-sm">
+            <form class="space-y-6" id="portfolio-contact-form">
+                <div>
+                    <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="contact-name">Nombre Completo</label>
+                    <input id="contact-name" class="w-full bg-background border border-outline-variant rounded p-3 text-on-surface font-body-md input-glow placeholder-on-surface-variant/50" placeholder="Juan Pérez" required="" type="text"/>
+                </div>
+                <div>
+                    <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="contact-email">Correo Electrónico</label>
+                    <input id="contact-email" class="w-full bg-background border border-outline-variant rounded p-3 text-on-surface font-body-md input-glow placeholder-on-surface-variant/50" placeholder="juan@correo.com" required="" type="email"/>
+                </div>
+                <div>
+                    <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="contact-message">Mensaje</label>
+                    <textarea id="contact-message" class="w-full bg-background border border-outline-variant rounded p-3 text-on-surface font-body-md input-glow placeholder-on-surface-variant/50 resize-none" placeholder="Hola Pablo, me gustaría conversar sobre..." required="" rows="4"></textarea>
+                </div>
+                <button class="w-full bg-primary hover:bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-bold py-3.5 rounded transition-all flex items-center justify-center gap-2" type="submit">
+                    <span class="material-symbols-outlined text-sm">send</span>
+                    Enviar Mensaje
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/20 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="font-label-md text-label-md text-on-surface-variant">
+                &copy; 2026 Pablo Costas. Todos los derechos reservados.
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <a href="https://github.com" target="_blank" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5 font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-sm">link</span>
+                    GitHub
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5 font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-sm">link</span>
+                    LinkedIn
+                </a>
+                <a href="../acceso_privado/code.html" class="text-on-surface-variant hover:text-secondary transition-colors flex items-center gap-1.5 font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-sm">lock</span>
+                    Acceso Privado
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div class="fixed bottom-6 right-6 flex items-center gap-3 bg-surface-container-high border border-outline-variant shadow-lg rounded-lg p-4 transform translate-y-20 opacity-0 transition-all duration-300 z-50" id="toast">
+        <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        <span class="font-label-md text-label-md text-on-surface" id="toast-message">Mensaje enviado exitosamente</span>
+    </div>
+
+    <!-- JavaScript Integration -->
+    <script>
+        // Projects Fallback Loader
+        const defaultProjects = [
+            {
+                id: "1",
+                name: "Sistema de Pagos Cloud",
+                description: "Una pasarela de pagos escalable y segura construida sobre microservicios, optimizada para transacciones de alta velocidad y baja latencia.",
+                tech: "React, Node.js",
+                link: "https://github.com/pablocostas/cloud-payments",
+                status: "public",
+                updated: "Hace 2 días"
+            },
+            {
+                id: "2",
+                name: "API Gateway Microservicios",
+                description: "Puerta de enlace API de alto rendimiento diseñada para enrutar, autenticar y monitorear el tráfico de microservicios.",
+                tech: "Go, Docker",
+                link: "https://github.com/pablocostas/api-gateway",
+                status: "draft",
+                updated: "Hace 1 semana"
+            }
+        ];
+
+        function getProjects() {
+            const stored = localStorage.getItem('pablo_projects');
+            if (!stored) {
+                localStorage.setItem('pablo_projects', JSON.stringify(defaultProjects));
+                return defaultProjects;
+            }
+            try {
+                return JSON.parse(stored);
+            } catch (e) {
+                return defaultProjects;
+            }
+        }
+
+        // Render projects in UI
+        function renderProjects() {
+            const projects = getProjects();
+            const grid = document.getElementById('portfolio-projects-grid');
+            grid.innerHTML = '';
+
+            // Display only public projects
+            const publicProjects = projects.filter(p => p.status === 'public');
+
+            if (publicProjects.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-on-surface-variant font-label-md">
+                        Actualmente no hay proyectos públicos disponibles.
+                    </div>
+                `;
+                return;
+            }
+
+            publicProjects.forEach(p => {
+                const chips = p.tech.split(',')
+                    .map(t => t.trim())
+                    .filter(t => t.length > 0)
+                    .map(t => `<span class="px-2.5 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/30">${t}</span>`)
+                    .join(' ');
+
+                const card = document.createElement('div');
+                card.className = 'bg-surface-container border border-outline-variant/30 rounded-lg p-6 flex flex-col justify-between glow-effect';
+                
+                card.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="material-symbols-outlined text-primary text-3xl">folder_open</span>
+                            <span class="font-label-sm text-[11px] text-on-surface-variant uppercase">${p.updated || 'Reciente'}</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface font-semibold group-hover:text-primary transition-colors">${p.name}</h3>
+                        <p class="text-on-surface-variant font-body-md text-sm leading-relaxed">${p.description}</p>
+                    </div>
+                    <div class="pt-6 space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            ${chips || '<span class="text-on-surface-variant font-label-sm text-label-sm italic">Ninguna</span>'}
+                        </div>
+                        ${p.link ? `
+                            <a href="${p.link}" target="_blank" class="inline-flex items-center gap-2 text-primary hover:text-primary-fixed transition-colors font-label-sm text-label-sm pt-2">
+                                Ver Código/Demo
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            </a>
+                        ` : ''}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Skill progress animation on scroll
+        function initSkillAnimation() {
+            const pctElements = document.querySelectorAll('.skill-pct');
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Animate skill bars in this section
+                        const bar = entry.target.querySelector('.skill-bar');
+                        const pctText = entry.target.querySelector('.skill-pct');
+                        if (bar && pctText) {
+                            const targetPct = parseInt(pctText.getAttribute('data-target'), 10);
+                            
+                            // Fill animation
+                            bar.style.width = `${targetPct}%`;
+                            
+                            // Counter count-up
+                            let current = 0;
+                            const interval = setInterval(() => {
+                                if (current >= targetPct) {
+                                    pctText.textContent = `${targetPct}%`;
+                                    clearInterval(interval);
+                                } else {
+                                    current++;
+                                    pctText.textContent = `${current}%`;
+                                }
+                            }, 10);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe each row inside the skills groups
+            document.querySelectorAll('#skill-group-frontend > div, #skill-group-backend > div, #skill-group-devops > div').forEach(item => {
+                observer.observe(item);
+            });
+        }
+
+        // DOM elements & events
+        const mobileNavBtn = document.getElementById('mobile-nav-btn');
+        const mobileNavMenu = document.getElementById('mobile-nav-menu');
+        const mobileNavClose = document.getElementById('mobile-nav-close');
+        const contactForm = document.getElementById('portfolio-contact-form');
+        const toast = document.getElementById('toast');
+
+        // Mobile Nav functions
+        mobileNavBtn.addEventListener('click', () => {
+            mobileNavMenu.classList.remove('translate-x-full');
+        });
+
+        function closeMobileNav() {
+            mobileNavMenu.classList.add('translate-x-full');
+        }
+
+        mobileNavClose.addEventListener('click', closeMobileNav);
+        mobileNavMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMobileNav);
+        });
+
+        // Contact form submission simulator
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show toast message
+            document.getElementById('toast-message').textContent = '¡Mensaje enviado exitosamente!';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            // Reset form
+            contactForm.reset();
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        });
+
+        // Initialize on DOM load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            initSkillAnimation();
+        });
+    </script>
+</body>
+</html>
